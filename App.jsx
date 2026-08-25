@@ -1,0 +1,3 @@
+import {useState} from "react";
+const stages=["🌱","🌿","🌳","🌸","✨"];const names=["Seed","Sprout","Sapling","Blooming","Golden Bloom"];
+export default function App(){const [xp,setXp]=useState(Number(localStorage.getItem("bloom-xp")||0));const i=Math.min(4,Math.floor(xp/100));const grow=()=>{const n=xp+10;setXp(n);localStorage.setItem("bloom-xp",n)};return <div className="app"><h1>Good day, Sahana 🌸</h1><p>Your garden has been waiting.</p><div className="card"><div className="garden">{stages[i]}</div><h2>{names[i]}</h2><p>XP: {xp}</p><button onClick={grow}>Finish a Chapter (+10 XP)</button></div><div style={{height:80}}/><div className="nav"><span>🏡</span><span>🌳</span><span>📚</span><span>⏱️</span><span>❤️</span></div></div>}
